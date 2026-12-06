@@ -10,7 +10,7 @@ It is the foundation layer used by [easy-gl](../easy-gl) and provides:
 - Runtime OpenGL function loading via a host-supplied `GetProcAddress` callback.
 - Type-safe `enum class` wrappers for OpenGL constants (buffer targets, shader types, texture formats, etc.).
 - Thin inline-style wrapper functions in the `metagl` namespace (`metagl::glBindBuffer`, `metagl::glClear`, …).
-- No windowing, no context creation — the host application owns the GL context lifecycle.
+- No windowing, no context creation - the host application owns the GL context lifecycle.
 
 ## Architecture
 

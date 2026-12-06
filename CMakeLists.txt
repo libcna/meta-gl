@@ -148,6 +148,10 @@ if(METAGL_SANITIZE)
     target_link_options(meta-gl PUBLIC
         $<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:-fsanitize=address,undefined>
     )
+    #TODO: Add support for METAGL_SANITIZE and MSVC
+    if(CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
+        message(FATAL_ERROR "METAGL_SANITIZE is not yet supported with MSVC")
+    endif()
 endif()
 
 if(METAGL_BUILD_GPU_TESTS AND NOT METAGL_BUILD_TESTS)
