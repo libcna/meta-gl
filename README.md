@@ -1,9 +1,12 @@
-# meta-gl
+# Meta GL
 
-`meta-gl` is a low-level, type-safe C++23 wrapper targeting **OpenGL ES
-2.0–3.2** and the common programmable subset of **desktop OpenGL 3.3+**.
+`meta-gl` is a low-level, procedural, type-safe C++23 wrapper.  
 
+It targets **OpenGL ES 2.0–3.2** and the common programmable subset of **desktop OpenGL 3.3+**.  
 OpenGL ES older than 2.0 and desktop OpenGL older than 3.3 are not supported.
+
+It makes raw OpenGL safer and clearer, but it is thin.  
+It is not an engine layer and does not own OpenGL resources through RAII classes.
 
 It is the foundation layer used by [easy-gl](../easy-gl) and provides:
 
@@ -16,11 +19,32 @@ It is the foundation layer used by [easy-gl](../easy-gl) and provides:
 
 ```
 Host application
-    └── provides GL context + GetProcAddress callback
-            └── easy-gl   (OOP wrapper, namespace easygl)
-                    └── meta-gl  (function pointers + type-safe API, namespace metagl)
-                            └── actual OpenGL driver
+  - provides GL context + GetProcAddress callback
+        ↓
+OpenGL / OpenGL ES
+  - actual OpenGL driver
+        ↓
+meta-gl
+  - procedural API - function pointers, namespace metagl
+  - type-safe enums and lightweight wrapper types
+  - std::span for data views
+  - constexpr-if/type-trait dispatch for typed GL variants
+  - small concepts where they improve compile-time validation
+        ↓
+easy-gl
+  - OOP/RAII resource classes - OOP wrapper
+  - higher-level convenience API - namespace easygll
+  - ownership and lifetime management 
 ```
+
+## Goals
+
+- Replace unsafe raw OpenGL parameters with strongly typed C++ wrappers where useful.
+- Avoid accidental mixing of unrelated OpenGL enum categories.
+- Keep the API close to OpenGL, predictable, and easy to map back to GL calls.
+- Prefer zero-overhead abstractions.
+- easy-gl depends on meta-gl. 
+- meta-gl should expose safe low-level operations that easy-gl can use to implement OOP/RAII resource classes.
 
 ## Requirements
 

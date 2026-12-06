@@ -1,40 +1,6 @@
-# CLAUDE.md — meta-gl
+# Developers
 
-## Project role
-
-meta-gl is the low-level, procedural, type-safe wrapper over OpenGL / OpenGL ES.
-
-It should make raw OpenGL safer and clearer, but it must stay thin. It is not an engine layer and it must not own OpenGL resources through RAII classes.
-
-Layering:
-
-```text
-OpenGL / OpenGL ES
-        ↓
-meta-gl
-  - procedural API
-  - type-safe enums and lightweight wrapper types
-  - std::span for data views
-  - constexpr-if/type-trait dispatch for typed GL variants
-  - small concepts where they improve compile-time validation
-        ↓
-easy-gl
-  - OOP/RAII resource classes
-  - higher-level convenience API
-  - ownership and lifetime management
-```
-
-## Main goals
-
-- Replace unsafe raw OpenGL parameters with strongly typed C++ wrappers where useful.
-- Avoid accidental mixing of unrelated OpenGL enum categories.
-- Keep the API close to OpenGL, predictable, and easy to map back to GL calls.
-- Prefer zero-overhead abstractions.
-- Keep patches small, buildable, and easy to review.
-
-## C++ standard
-
-Target C++23 as the portable baseline.
+## Development and API design rules
 
 Allowed and encouraged:
 
@@ -59,8 +25,6 @@ Do not introduce:
 - heavy template metaprogramming
 - complex range pipelines
 - large framework abstractions
-
-## API design rules
 
 ### Prefer `enum class` over raw `GLenum`
 
@@ -182,27 +146,6 @@ Avoid making every function return `expected` or custom result objects.
 Keep dependencies minimal.
 
 Do not add large external libraries for basic OpenGL wrapping.
-
-## Relationship to easy-gl
-
-meta-gl must not depend on easy-gl.
-
-easy-gl depends on meta-gl.
-
-meta-gl should expose safe low-level operations that easy-gl can use to implement OOP/RAII resource classes.
-
-## Refactoring rules for Claude
-
-When modifying this project:
-
-1. Read this file first.
-2. Keep changes small and reviewable.
-3. Prefer one concept or enum group at a time.
-4. Do not redesign the whole project in one patch.
-5. Do not introduce RAII or OOP resource ownership into meta-gl.
-6. Do not add modules or experimental C++26 features.
-7. Build after changes when possible.
-8. Show the diff before continuing with more refactoring.
 
 ## Preferred first steps
 
