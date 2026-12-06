@@ -211,10 +211,10 @@ namespace metagl
     /// @brief Deletes buffer objects and frees their GPU memory (GL ES 2.0+)
     METAGL_API void glDeleteBuffers(GLsizei n, const BufferId * buffers);
     inline void glDeleteBuffers(std::span<const BufferId> buffers) { glDeleteBuffers(detail::checked_glsizei(buffers.size()), buffers.data()); }
-    /// @brief Binds a buffer to a target (ARRAY_BUFFER, ELEMENT_ARRAY_BUFFER, etc.) (GL ES 2.0+)
-    METAGL_API void glBindBuffer(BufferTarget target, BufferId buffer);
-    /// @brief Binds a buffer to an indexed binding point (e.g. UBO slot N) (GL ES 3.0+)
-    METAGL_API void glBindBufferBase(BufferTarget target, GLuint index, BufferId buffer);
+    /// @brief Binds a buffer to a target (ARRAY_BUFFER, ELEMENT_ARRAY_BUFFER, etc.) (GL ES 2.0+). Default buffer means unbinding.
+    METAGL_API void glBindBuffer(BufferTarget target, BufferId buffer = {});
+    /// @brief Binds a buffer to an indexed binding point (e.g. UBO slot N) (GL ES 3.0+). Default buffer means unbinding.
+    METAGL_API void glBindBufferBase(BufferTarget target, GLuint index, BufferId buffer = {});
     /// @brief Binds a sub-range of a buffer to an indexed binding point (GL ES 3.0+)
     METAGL_API void glBindBufferRange(BufferTarget target, GLuint index, BufferId buffer, GLintptr offset, GLsizeiptr size);
     /// @brief Allocates and optionally initializes a buffer's GPU data store (GL ES 2.0+)
@@ -258,8 +258,8 @@ namespace metagl
     /// @brief Deletes VAOs (GL ES 3.0+)
     METAGL_API void glDeleteVertexArrays(GLsizei n, const VertexArrayId * arrays);
     inline void glDeleteVertexArrays(std::span<const VertexArrayId> arrays) { glDeleteVertexArrays(detail::checked_glsizei(arrays.size()), arrays.data()); }
-    /// @brief Binds a VAO; all subsequent attribute state is recorded into it (GL ES 3.0+)
-    METAGL_API void glBindVertexArray(VertexArrayId array);
+    /// @brief Binds a VAO; all subsequent attribute state is recorded into it (GL ES 3.0+). Default array means default VAO.
+    METAGL_API void glBindVertexArray(VertexArrayId array = {});
     /// @brief Returns GL_TRUE if the name is a valid VAO (GL ES 3.0+)
     [[nodiscard]] METAGL_API bool glIsVertexArray(VertexArrayId array);
     /// @brief Enables a generic vertex attribute array at a given index (GL ES 2.0+)
@@ -446,8 +446,8 @@ namespace metagl
     METAGL_API void glDetachShader(ProgramId program, ShaderId shader);
     /// @brief Links all attached shaders into an executable GPU program (GL ES 2.0+)
     METAGL_API void glLinkProgram(ProgramId program);
-    /// @brief Installs a linked program as part of the current rendering state (GL ES 2.0+)
-    METAGL_API void glUseProgram(ProgramId program);
+    /// @brief Installs a linked program as part of the current rendering state (GL ES 2.0+). Default program means unbinding.
+    METAGL_API void glUseProgram(ProgramId program = {});
     /// @brief Validates whether a program can execute given the current GL state (GL ES 2.0+)
     METAGL_API void glValidateProgram(ProgramId program);
     /// @brief Queries program parameters (link status, active uniforms, etc.) (GL ES 2.0+)
@@ -665,9 +665,9 @@ namespace metagl
     /// @brief Deletes texture objects and frees their GPU memory (GL ES 2.0+)
     METAGL_API void glDeleteTextures(GLsizei n, const TextureId * textures);
     inline void glDeleteTextures(std::span<const TextureId> textures) { glDeleteTextures(detail::checked_glsizei(textures.size()), textures.data()); }
-    /// @brief Binds a texture to a target in the active texture unit (GL ES 2.0+)
-    METAGL_API void glBindTexture(TextureTarget target, TextureId texture);
-    inline void glBindTexture(TextureBindingTarget target, TextureId texture)
+    /// @brief Binds a texture to a target in the active texture unit (GL ES 2.0+). Default texture means default sample.
+    METAGL_API void glBindTexture(TextureTarget target, TextureId texture = {});
+    inline void glBindTexture(TextureBindingTarget target, TextureId texture = {})
     {
         glBindTexture(static_cast<TextureTarget>(target), texture);
     }
@@ -775,8 +775,8 @@ namespace metagl
     /// @brief Deletes sampler objects (GL ES 3.0+)
     METAGL_API void glDeleteSamplers(GLsizei count, const SamplerId * samplers);
     inline void glDeleteSamplers(std::span<const SamplerId> samplers) { glDeleteSamplers(detail::checked_glsizei(samplers.size()), samplers.data()); }
-    /// @brief Binds a sampler to a texture unit, overriding the texture's own sampling state (GL ES 3.0+)
-    METAGL_API void glBindSampler(GLuint unit, SamplerId sampler);
+    /// @brief Binds a sampler to a texture unit, overriding the texture's own sampling state (GL ES 3.0+). Default sampler means no sampler, texture will use custom parameters.
+    METAGL_API void glBindSampler(GLuint unit, SamplerId sampler = {});
     /// @brief Returns GL_TRUE if the name is a valid sampler object (GL ES 3.0+)
     [[nodiscard]] METAGL_API bool glIsSampler(SamplerId sampler);
     /// @brief Sets a float sampling parameter on a sampler object (GL ES 3.0+)
@@ -860,8 +860,8 @@ namespace metagl
     /// @brief Deletes renderbuffer objects and frees their GPU memory (GL ES 2.0+)
     METAGL_API void glDeleteRenderbuffers(GLsizei n, const RenderbufferId * renderbuffers);
     inline void glDeleteRenderbuffers(std::span<const RenderbufferId> renderbuffers) { glDeleteRenderbuffers(detail::checked_glsizei(renderbuffers.size()), renderbuffers.data()); }
-    /// @brief Binds a renderbuffer to the GL_RENDERBUFFER target (GL ES 2.0+)
-    METAGL_API void glBindRenderbuffer(RenderbufferTarget target, RenderbufferId renderbuffer);
+    /// @brief Binds a renderbuffer to the GL_RENDERBUFFER target (GL ES 2.0+). Default renderbuffer means unbinding.
+    METAGL_API void glBindRenderbuffer(RenderbufferTarget target, RenderbufferId renderbuffer = {});
     /// @brief Returns GL_TRUE if the name is a valid renderbuffer object (GL ES 2.0+)
     [[nodiscard]] METAGL_API bool glIsRenderbuffer(RenderbufferId renderbuffer);
     /// @brief Allocates single-sample GPU storage for a renderbuffer (GL ES 2.0+)
@@ -881,8 +881,8 @@ namespace metagl
     /// @brief Deletes transform feedback objects (GL ES 3.0+)
     METAGL_API void glDeleteTransformFeedbacks(GLsizei n, const TransformFeedbackId * ids);
     inline void glDeleteTransformFeedbacks(std::span<const TransformFeedbackId> ids) { glDeleteTransformFeedbacks(detail::checked_glsizei(ids.size()), ids.data()); }
-    /// @brief Binds a transform feedback object to capture its output buffer state (GL ES 3.0+)
-    METAGL_API void glBindTransformFeedback(TransformFeedbackTarget target, TransformFeedbackId id);
+    /// @brief Binds a transform feedback object to capture its output buffer state (GL ES 3.0+). Default id means default transform feedback object.
+    METAGL_API void glBindTransformFeedback(TransformFeedbackTarget target, TransformFeedbackId id = {});
     /// @brief Returns GL_TRUE if the name is a valid transform feedback object (GL ES 3.0+)
     [[nodiscard]] METAGL_API bool glIsTransformFeedback(TransformFeedbackId id);
     /// @brief Starts capturing vertex shader outputs into transform feedback buffers (GL ES 3.0+)
@@ -961,8 +961,8 @@ namespace metagl
     /// @brief Deletes program pipeline objects (GL ES 3.1+)
     METAGL_API void glDeleteProgramPipelines(GLsizei n, const ProgramPipelineId * pipelines);
     inline void glDeleteProgramPipelines(std::span<const ProgramPipelineId> pipelines) { glDeleteProgramPipelines(detail::checked_glsizei(pipelines.size()), pipelines.data()); }
-    /// @brief Binds a program pipeline for rendering (GL ES 3.1+)
-    METAGL_API void glBindProgramPipeline(ProgramPipelineId pipeline);
+    /// @brief Binds a program pipeline for rendering (GL ES 3.1+). Default pipeline means unbinding.
+    METAGL_API void glBindProgramPipeline(ProgramPipelineId pipeline = {});
     /// @brief Returns GL_TRUE if the name is a valid program pipeline object (GL ES 3.1+)
     [[nodiscard]] METAGL_API bool glIsProgramPipeline(ProgramPipelineId pipeline);
     /// @brief Installs shader stages from a separable program into a pipeline (GL ES 3.1+)
