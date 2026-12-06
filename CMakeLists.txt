@@ -28,17 +28,6 @@ if(PROJECT_IS_TOP_LEVEL AND NOT DEFINED BUILD_SHARED_LIBS)
     option(BUILD_SHARED_LIBS "Build libraries as shared libraries" OFF)
 endif()
 
-# Backward-compatible aliases for the pre-0.3 standalone option names.
-if(PROJECT_IS_TOP_LEVEL AND DEFINED SANITIZE AND NOT DEFINED METAGL_SANITIZE)
-    set(METAGL_SANITIZE "${SANITIZE}")
-endif()
-if(PROJECT_IS_TOP_LEVEL AND DEFINED BUILD_TESTING AND NOT DEFINED METAGL_BUILD_TESTS)
-    set(METAGL_BUILD_TESTS "${BUILD_TESTING}")
-endif()
-if(PROJECT_IS_TOP_LEVEL AND DEFINED BUILD_EXAMPLES AND NOT DEFINED METAGL_BUILD_EXAMPLES)
-    set(METAGL_BUILD_EXAMPLES "${BUILD_EXAMPLES}")
-endif()
-
 option(METAGL_SANITIZE "Enable AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
 option(METAGL_BUILD_TESTS "Build the meta-gl test suite" OFF)
 option(METAGL_BUILD_GPU_TESTS "Build EGL tests that require a real GL implementation" OFF)

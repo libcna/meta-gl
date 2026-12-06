@@ -75,10 +75,6 @@ Project-specific options do not modify similarly named parent-project options:
 | `METAGL_ENABLE_DEBUG_LOGGING` | `OFF` | Compile per-call logging and `glGetError` checks |
 | `METAGL_DEBUG_IMMEDIATE` | `OFF` | Flush every debug record immediately |
 
-The old standalone `BUILD_TESTING`, `BUILD_EXAMPLES`, and `SANITIZE` cache
-variables remain accepted as compatibility aliases when meta-gl is the
-top-level project.
-
 ### Install and `find_package`
 
 ```bash
