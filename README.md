@@ -5,15 +5,34 @@
 It targets **OpenGL ES 2.0–3.2** and the common programmable subset of **desktop OpenGL 3.3+**.  
 OpenGL ES older than 2.0 and desktop OpenGL older than 3.3 are not supported.
 
+It is a layer over OpenGL, OpenGL ES, and WebGL function pointers.
+
 It makes raw OpenGL safer and clearer, but it is thin.  
 It is not an engine layer and does not own OpenGL resources through RAII classes.
 
-It is the foundation layer used by [easy-gl](../easy-gl) and provides:
+It is the foundation layer used by [easy-gl](../easy-gl)
+
+## Features
 
 - Runtime OpenGL function loading via a host-supplied `GetProcAddress` callback.
 - Type-safe `enum class` wrappers for OpenGL constants (buffer targets, shader types, texture formats, etc.).
 - Thin inline-style wrapper functions in the `metagl` namespace (`metagl::glBindBuffer`, `metagl::glClear`, …).
 - No windowing, no context creation - the host application owns the GL context lifecycle.
+- context-loss/context-restore integration
+- ANGLE detection through version, vendor, and renderer strings
+- 358 typed `metagl::gl*` wrappers
+- 99 enum classes and 15 lightweight handle/location/index types
+- **Thread-safe global state**: context tracking and function availability use `thread_local` (R50).
+- **Explicit ABI control**: `METAGL_API` visibility macros for Windows DLLs and Unix shared objects (R44).
+- `std::span` and range-size helpers with `std::terminate()` on Release failure (R07).
+- Typed template dispatch for uniforms, vertex attributes, texture parameters,
+  sampler parameters, and clear-buffer calls.
+- Context status, generation tracking, capabilities, extension queries, and
+  listener notifications with snapshot safety (R54).
+- Safe error formatting with `FormatGlError` into host-supplied buffers (R58).
+- Static or shared builds, CMake package export, installed Khronos headers, and
+  Doxygen generation.
+
 
 ## Architecture
 
@@ -49,7 +68,7 @@ easy-gl
 ## Requirements
 
 - C++23 compiler
-- CMake `3.23+`
+- CMake `3.23` or newer
 - A host-side GL context (provided externally)
 
 The public API uses Khronos GLES scalar and function-pointer types. The
