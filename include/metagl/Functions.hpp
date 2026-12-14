@@ -417,6 +417,18 @@ namespace metagl
     [[nodiscard]] METAGL_API ShaderId glCreateShader(ShaderType type);
     /// @brief Marks a shader for deletion (deferred until detached from all programs) (GL ES 2.0+)
     METAGL_API void glDeleteShader(ShaderId shader);
+
+    template <typename T>
+    concept is_shader_id = requires(T t) { std::same_as<T, ShaderId>; };
+
+    template <is_shader_id T, is_shader_id... Tail>
+    void xglDeleteShaders(T head, Tail... tail)
+    {
+        glDeleteShader(head);
+        if constexpr (sizeof...(tail) > 0)
+            xglDeleteShaders(tail...);
+    }
+
     /// @brief Loads GLSL source strings into a shader object (GL ES 2.0+)
     METAGL_API void glShaderSource(ShaderId shader, GLsizei count, const GLchar *const* string, const GLint * length);
     inline void glShaderSource(ShaderId shader, std::string_view source) { const GLchar* ptr = source.data(); const GLint len = detail::checked_glsizei(source.size()); glShaderSource(shader, 1, &ptr, &len); }
@@ -438,6 +450,20 @@ namespace metagl
     [[nodiscard]] METAGL_API bool glIsShader(ShaderId shader);
     /// @brief Creates a program object and returns its handle (GL ES 2.0+)
     [[nodiscard]] METAGL_API ProgramId glCreateProgram(void);
+
+    void glAttachShader(ProgramId program, ShaderId shader);
+    void glLinkProgram(ProgramId program);
+    [[nodiscard]] inline ProgramId xglCreateProgram(std::initializer_list<ShaderId> shaders, bool link = false)
+    {
+        ProgramId program_id = glCreateProgram();
+        for (auto& e: shaders)
+        {
+            glAttachShader(program_id, e);
+        }
+        if (link) glLinkProgram(program_id);
+        return program_id;
+
+    }
     /// @brief Deletes a program object (deferred until no longer in use) (GL ES 2.0+)
     METAGL_API void glDeleteProgram(ProgramId program);
     /// @brief Attaches a compiled shader to a program for the next link operation (GL ES 2.0+)
@@ -452,8 +478,23 @@ namespace metagl
     METAGL_API void glValidateProgram(ProgramId program);
     /// @brief Queries program parameters (link status, active uniforms, etc.) (GL ES 2.0+)
     METAGL_API void glGetProgramiv(ProgramId program, ProgramParameter pname, GLint * params);
+    inline bool xglGetProgramiv(ProgramId program, ProgramParameter pname)
+    {
+        GLint * params = new GLint;
+        glGetProgramiv(program, pname, params);
+        bool ok = params;
+        delete params;
+        return params;
+    }
     /// @brief Returns the linker info log for a program (errors and warnings) (GL ES 2.0+)
     METAGL_API void glGetProgramInfoLog(ProgramId program, GLsizei bufSize, GLsizei * length, GLchar * infoLog);
+
+    inline std::string xglGetProgramInfoLog(ProgramId program, GLsizei bufSize = 512)
+    {
+        GLchar infoLog[bufSize];
+        glGetProgramInfoLog(program, bufSize, nullptr, infoLog);
+        return infoLog;
+    }
     /// @brief Returns GL_TRUE if the name is a valid program object (GL ES 2.0+)
     [[nodiscard]] METAGL_API bool glIsProgram(ProgramId program);
     /// @brief Returns the shader objects currently attached to a program (GL ES 2.0+)
