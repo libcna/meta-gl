@@ -53,6 +53,7 @@
 #include <string_view>
 #include <type_traits>
 #include <string>
+#include <stdexcept>
 
 namespace metagl
 {
@@ -456,8 +457,15 @@ namespace metagl
     /// @brief Creates a program object and returns its handle (GL ES 2.0+)
     [[nodiscard]] METAGL_API ProgramId glCreateProgram(void);
 
-    void glAttachShader(ProgramId program, ShaderId shader);
-    void glLinkProgram(ProgramId program);
+    /// @brief Deletes a program object (deferred until no longer in use) (GL ES 2.0+)
+    METAGL_API void glDeleteProgram(ProgramId program);
+    /// @brief Attaches a compiled shader to a program for the next link operation (GL ES 2.0+)
+    METAGL_API void glAttachShader(ProgramId program, ShaderId shader);
+    /// @brief Detaches a shader from a program (GL ES 2.0+)
+    METAGL_API void glDetachShader(ProgramId program, ShaderId shader);
+    /// @brief Links all attached shaders into an executable GPU program (GL ES 2.0+)
+    METAGL_API void glLinkProgram(ProgramId program);
+
     [[nodiscard]] inline ProgramId xglCreateProgram(std::initializer_list<ShaderId> shaders, bool link = false)
     {
         ProgramId program_id = glCreateProgram();
@@ -469,14 +477,7 @@ namespace metagl
         return program_id;
 
     }
-    /// @brief Deletes a program object (deferred until no longer in use) (GL ES 2.0+)
-    METAGL_API void glDeleteProgram(ProgramId program);
-    /// @brief Attaches a compiled shader to a program for the next link operation (GL ES 2.0+)
-    METAGL_API void glAttachShader(ProgramId program, ShaderId shader);
-    /// @brief Detaches a shader from a program (GL ES 2.0+)
-    METAGL_API void glDetachShader(ProgramId program, ShaderId shader);
-    /// @brief Links all attached shaders into an executable GPU program (GL ES 2.0+)
-    METAGL_API void glLinkProgram(ProgramId program);
+
     /// @brief Installs a linked program as part of the current rendering state (GL ES 2.0+). Default program means unbinding.
     METAGL_API void glUseProgram(ProgramId program = {});
     /// @brief Validates whether a program can execute given the current GL state (GL ES 2.0+)
