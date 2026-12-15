@@ -418,8 +418,12 @@ namespace metagl
     /// @brief Marks a shader for deletion (deferred until detached from all programs) (GL ES 2.0+)
     METAGL_API void glDeleteShader(ShaderId shader);
 
-    template <typename T>
-    concept is_shader_id = requires(T t) { std::same_as<T, ShaderId>; };
+    template <class... T>
+    concept is_shader_id = (std::same_as<T, ShaderId> && ...);
+
+    static_assert(is_shader_id<>);
+    static_assert(!is_shader_id<int, long>);
+    static_assert(!is_shader_id<int, double>);
 
     template <is_shader_id T, is_shader_id... Tail>
     void xglDeleteShaders(T head, Tail... tail)
