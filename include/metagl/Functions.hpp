@@ -480,20 +480,23 @@ namespace metagl
     METAGL_API void glGetProgramiv(ProgramId program, ProgramParameter pname, GLint * params);
     inline bool xglGetProgramiv(ProgramId program, ProgramParameter pname)
     {
-        GLint * params = new GLint;
-        glGetProgramiv(program, pname, params);
-        bool ok = params;
-        delete params;
-        return params;
+        GLint params{};
+        if (pname != ProgramParameter::LinkStatus) throw std::invalid_argument("ProgramParameter only supportsLinkStatus in this xgl method");
+        glGetProgramiv(program, pname, &params);
+        return params != 0;
     }
     /// @brief Returns the linker info log for a program (errors and warnings) (GL ES 2.0+)
     METAGL_API void glGetProgramInfoLog(ProgramId program, GLsizei bufSize, GLsizei * length, GLchar * infoLog);
 
-    inline std::string xglGetProgramInfoLog(ProgramId program, GLsizei bufSize = 512)
+    inline std::string xglGetProgramInfoLog(ProgramId program)
     {
+        static constexpr int bufSize = 512;
         GLchar infoLog[bufSize];
+        infoLog[0] = '\0';
         glGetProgramInfoLog(program, bufSize, nullptr, infoLog);
-        return infoLog;
+        std::string result = infoLog;
+
+        return result;
     }
     /// @brief Returns GL_TRUE if the name is a valid program object (GL ES 2.0+)
     [[nodiscard]] METAGL_API bool glIsProgram(ProgramId program);
